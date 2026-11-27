@@ -1,0 +1,23 @@
+[
+  {
+    "tipo": "pagina_acessada",
+    "data": "2026-11-27T20:12:52.405Z",
+    "dados": {
+      "pagina": "Passo Leve Calçados | Conforto e estilo"
+    }
+  },
+  {
+    "tipo": "pagina_acessada",
+    "data": "2026-11-27T20:13:24.767Z",
+    "dados": {
+      "pagina": "Passo Leve Calçados | Conforto e estilo"
+    }
+  },
+  {
+    "tipo": "formulario_enviado",
+    "data": "2026-11-27T20:14:47.734Z",
+    "dados": {
+      "produto": "Sandália"
+    }
+  }
+]
