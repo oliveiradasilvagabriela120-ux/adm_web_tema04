@@ -1,0 +1,1065 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Passo Leve Calçados | Conforto e estilo</title>
+<meta name="description" content="Encontre calçados confortáveis e estilosos para diferentes momentos na Passo Leve.">
+
+<style>
+:root {
+  --marrom: #8b5e3c;
+  --marrom-escuro: #704626;
+  --bege: #f5e9dc;
+  --texto: #29231f;
+  --suave: #6b625b;
+  --fundo: #faf7f3;
+  --borda: #e8ded5;
+  --sombra: 0 4px 14px rgba(0,0,0,.08);
+  --max: 1100px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: var(--texto);
+  line-height: 1.6;
+}
+
+a {
+  color: var(--marrom);
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+.site-header {
+  background: white;
+  border-bottom: 1px solid var(--borda);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  max-width: var(--max);
+  margin: auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--texto);
+}
+
+.logo-mark {
+  background: var(--marrom);
+  color: white;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.logo-text {
+  font-size: 19px;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+.logo-text small {
+  display: block;
+  font-size: 11px;
+  color: var(--suave);
+  font-weight: normal;
+}
+
+.nav-principal {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.nav-principal a {
+  color: var(--texto);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.btn-cta-header {
+  background: var(--marrom);
+  color: white !important;
+  padding: 10px 18px;
+  border-radius: 8px;
+}
+
+.menu-toggle {
+  display: none;
+  border: none;
+  background: transparent;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.hero {
+  background: linear-gradient(120deg, #f8eee4, #fffaf5);
+  padding: 75px 24px;
+}
+
+.hero-inner {
+  max-width: var(--max);
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.3fr .7fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: var(--marrom);
+}
+
+.hero p {
+  color: var(--suave);
+  margin-bottom: 28px;
+  font-size: 17px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn-primario {
+  display: inline-block;
+  border: none;
+  background: var(--marrom);
+  color: white;
+  padding: 13px 22px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.btn-primario:hover {
+  background: var(--marrom-escuro);
+  transform: translateY(-2px);
+}
+
+.btn-secundario {
+  display: inline-block;
+  border: 1px solid var(--marrom);
+  color: var(--marrom);
+  padding: 12px 21px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.hero-illustration {
+  background: white;
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  padding: 30px;
+  box-shadow: var(--sombra);
+}
+
+.hero-illustration h3 {
+  margin-bottom: 18px;
+}
+
+.check-list {
+  list-style: none;
+  display: grid;
+  gap: 13px;
+}
+
+.check-list li::before {
+  content: "✓";
+  color: #16a34a;
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+.section-inner {
+  max-width: var(--max);
+  margin: auto;
+  padding: 65px 24px;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.section-sub {
+  color: var(--suave);
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.servicos-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.servico-card {
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  padding: 25px 20px;
+  text-align: center;
+  background: white;
+  transition: .2s;
+}
+
+.servico-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--sombra);
+}
+
+.servico-icon {
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+
+.servico-card h3 {
+  margin-bottom: 8px;
+}
+
+.servico-card p {
+  color: var(--suave);
+  font-size: 14px;
+}
+
+.conteudo {
+  background: var(--fundo);
+}
+
+.artigo {
+  max-width: 800px;
+  margin: auto;
+  background: white;
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  padding: 35px;
+  box-shadow: var(--sombra);
+}
+
+.artigo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  color: #9a8e84;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.artigo h2 {
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+.artigo p {
+  color: var(--suave);
+  margin-bottom: 17px;
+}
+
+.artigo h3 {
+  margin: 23px 0 8px;
+}
+
+.destaque {
+  background: var(--bege);
+  border-left: 4px solid var(--marrom);
+  padding: 16px 18px;
+  margin: 22px 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.cta-inline {
+  background: var(--fundo);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  padding: 22px;
+  margin: 25px 0;
+}
+
+.contato {
+  background: white;
+}
+
+.form-card {
+  max-width: 650px;
+  margin: auto;
+  padding: 32px;
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  box-shadow: var(--sombra);
+}
+
+.form-card h3 {
+  font-size: 22px;
+  margin-bottom: 4px;
+}
+
+.form-sub {
+  color: var(--suave);
+  margin-bottom: 24px;
+}
+
+.campo {
+  margin-bottom: 18px;
+}
+
+.campo label {
+  display: block;
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: var(--texto);
+  background: white;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: 2px solid var(--marrom);
+}
+
+.campo textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.erro {
+  display: none;
+  color: #dc2626;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.campo.invalido input {
+  border-color: #dc2626;
+}
+
+.campo.invalido .erro {
+  display: block;
+}
+
+.form-sucesso {
+  display: none;
+  background: #dcfce7;
+  color: #166534;
+  border-radius: 8px;
+  padding: 13px;
+  margin-top: 16px;
+}
+
+.form-sucesso.show {
+  display: block;
+}
+
+.site-footer {
+  background: #30251e;
+  color: white;
+  padding: 45px 24px 0;
+}
+
+.footer-inner {
+  max-width: var(--max);
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 35px;
+  padding-bottom: 35px;
+}
+
+.footer-col h4 {
+  margin-bottom: 14px;
+}
+
+.footer-col p,
+.footer-col a {
+  display: block;
+  color: #d6c8bd;
+  font-size: 14px;
+  margin-bottom: 9px;
+}
+
+.footer-bottom {
+  max-width: var(--max);
+  margin: auto;
+  border-top: 1px solid rgba(255,255,255,.15);
+  padding: 18px 0;
+  text-align: center;
+  color: #c8b9ae;
+  font-size: 13px;
+}
+
+.debug-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 52px;
+  height: 52px;
+  border: none;
+  border-radius: 50%;
+  background: var(--marrom);
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+  z-index: 200;
+}
+
+.debug-panel {
+  display: none;
+  position: fixed;
+  right: 20px;
+  bottom: 85px;
+  width: min(360px, calc(100vw - 40px));
+  max-height: 75vh;
+  overflow-y: auto;
+  background: white;
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.18);
+  z-index: 200;
+}
+
+.debug-panel.show {
+  display: block;
+}
+
+.stat {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--borda);
+  padding: 9px 0;
+  font-size: 13px;
+}
+
+.debug-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 15px 0;
+}
+
+.debug-actions button {
+  border: 1px solid var(--borda);
+  background: var(--fundo);
+  padding: 7px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#jsonPreview {
+  width: 100%;
+  min-height: 100px;
+  padding: 8px;
+  border: 1px solid var(--borda);
+}
+
+@media (max-width: 850px) {
+  .servicos-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero-inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-principal {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 20px;
+    border-bottom: 1px solid var(--borda);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+  }
+
+  .nav-principal.aberto {
+    display: flex;
+  }
+
+  .hero {
+    padding: 50px 18px;
+  }
+
+  .hero h1 {
+    font-size: 35px;
+  }
+
+  .section-inner {
+    padding: 48px 18px;
+  }
+
+  .servicos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .artigo {
+    padding: 23px;
+  }
+
+  .form-card {
+    padding: 22px;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+
+    <a href="#" class="logo">
+      <span class="logo-mark">P</span>
+      <span class="logo-text">
+        Passo Leve
+        <small>Loja de Calçados</small>
+      </span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle">☰</button>
+
+    <nav class="nav-principal" id="navPrincipal">
+      <a href="#servicos">Calçados</a>
+      <a href="#conteudo">Sobre a loja</a>
+      <a href="#contato">Contato</a>
+      <a href="#contato" class="btn-cta-header">Ver produtos</a>
+    </nav>
+
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="hero-inner">
+
+    <div>
+      <h1>Encontre o <span>calçado ideal</span> para cada momento.</h1>
+
+      <p>
+        Modelos confortáveis e estilosos para acompanhar sua rotina.
+        Confira nossas novidades e escolha seu próximo par.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#servicos" class="btn-primario">Ver produtos agora →</a>
+        <a href="#conteudo" class="btn-secundario">Conheça a loja</a>
+      </div>
+    </div>
+
+    <aside class="hero-illustration">
+      <h3>Por que comprar na Passo Leve?</h3>
+
+      <ul class="check-list">
+        <li>Modelos para diferentes estilos</li>
+        <li>Atendimento rápido e atencioso</li>
+        <li>Qualidade e conforto</li>
+        <li>Opções para toda a família</li>
+      </ul>
+    </aside>
+
+  </div>
+</section>
+
+<section class="servicos" id="servicos">
+  <div class="section-inner">
+
+    <h2 class="section-title">Nossos destaques</h2>
+    <p class="section-sub">Confira alguns modelos disponíveis em nossa loja.</p>
+
+    <div class="servicos-grid">
+
+      <article class="servico-card">
+        <div class="servico-icon">👟</div>
+        <h3>Tênis casual</h3>
+        <p>Conforto para passeios, escola e momentos do dia a dia.</p>
+      </article>
+
+      <article class="servico-card">
+        <div class="servico-icon">👠</div>
+        <h3>Salto feminino</h3>
+        <p>Modelos elegantes para ocasiões especiais.</p>
+      </article>
+
+      <article class="servico-card">
+        <div class="servico-icon">🥾</div>
+        <h3>Bota confortável</h3>
+        <p>Uma opção versátil para dias mais frios.</p>
+      </article>
+
+      <article class="servico-card">
+        <div class="servico-icon">🩴</div>
+        <h3>Sandália</h3>
+        <p>Leveza e praticidade para os dias mais quentes.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="conteudo" id="conteudo">
+  <div class="section-inner">
+
+    <article class="artigo">
+
+      <div class="artigo-meta">
+        <span>📅 Novidades da coleção</span>
+        <span>⏱️ 3 min de leitura</span>
+        <span>✍️ Equipe Passo Leve</span>
+      </div>
+
+      <h2>Como escolher o calçado ideal para sua rotina</h2>
+
+      <p>
+        Na hora de escolher um calçado, é importante pensar no conforto,
+        no estilo e em como ele será usado no dia a dia.
+        Um bom par pode acompanhar diferentes momentos.
+      </p>
+
+      <div class="destaque">
+        💡 <strong>Dica rápida:</strong> confira sempre o tamanho,
+        o material e o tipo de solado antes de escolher seu modelo.
+      </div>
+
+      <h3>1. Pense na ocasião</h3>
+      <p>
+        Para a rotina, tênis e sapatilhas são opções práticas.
+        Em eventos, sandálias e sapatos sociais podem completar o visual.
+      </p>
+
+      <h3>2. Priorize o conforto</h3>
+      <p>
+        Observe se o calçado oferece bom apoio aos pés e se o material
+        é agradável para usar por mais tempo.
+      </p>
+
+      <h3>3. Escolha o tamanho adequado</h3>
+      <p>
+        Experimente os dois pés e caminhe um pouco para conferir
+        se o modelo fica confortável.
+      </p>
+
+      <h3>4. Combine com seu estilo</h3>
+      <p>
+        Modelos básicos são fáceis de combinar, enquanto cores
+        e detalhes diferentes ajudam a criar produções especiais.
+      </p>
+
+      <h3>5. Cuide bem dos seus calçados</h3>
+      <p>
+        Guarde os pares em local arejado e siga as orientações
+        de limpeza de cada material para conservar a aparência.
+      </p>
+
+      <div class="cta-inline">
+        <p>Gostou das nossas opções? Entre em contato para saber mais.</p>
+        <a href="#contato" class="btn-primario">Fale com a loja →</a>
+      </div>
+
+      <p>
+        <strong>Passo Leve:</strong> queremos ajudar você a encontrar
+        um modelo que combine com seu estilo e sua rotina.
+      </p>
+
+    </article>
+  </div>
+</section>
+
+<section class="contato" id="contato">
+  <div class="section-inner">
+
+    <h2 class="section-title">Entre em contato</h2>
+
+    <p class="section-sub">
+      Preencha os dados e conte qual modelo você procura.
+    </p>
+
+    <div class="form-card">
+
+      <h3>Atendimento Passo Leve</h3>
+      <p class="form-sub">Envie sua dúvida ou consulta de produto.</p>
+
+      <form id="formOrcamento" novalidate>
+
+        <div class="campo" id="campoNome">
+          <label for="nome">Nome completo *</label>
+          <input type="text" id="nome" placeholder="Seu nome">
+          <span class="erro">Por favor, informe seu nome.</span>
+        </div>
+
+        <div class="campo" id="campoEmail">
+          <label for="email">E-mail *</label>
+          <input type="email" id="email" placeholder="seu@email.com">
+          <span class="erro">Informe um e-mail válido.</span>
+        </div>
+
+        <div class="campo" id="campoTelefone">
+          <label for="telefone">Telefone / WhatsApp *</label>
+          <input type="tel" id="telefone" placeholder="(32) 98856-8756">
+          <span class="erro">Informe um telefone válido.</span>
+        </div>
+
+        <div class="campo">
+          <label for="produto">Produto de interesse</label>
+          <select id="produto">
+            <option value="">Selecione...</option>
+            <option>Tênis casual</option>
+            <option>Salto feminino</option>
+            <option>Bota confortável</option>
+            <option>Sandália</option>
+            <option>Outro</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="mensagem">Mensagem (opcional)</label>
+          <textarea id="mensagem" placeholder="Conte qual produto você procura..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-primario">
+          Enviar mensagem
+        </button>
+
+        <div class="form-sucesso" id="formSucesso">
+          Mensagem validada! Obrigado pelo contato.
+        </div>
+
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+
+    <div class="footer-col">
+      <h4>Passo Leve Calçados</h4>
+      <p>
+        Loja de calçados com opções confortáveis e estilosas
+        para diferentes momentos.
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Navegação</h4>
+      <a href="#servicos">Calçados</a>
+      <a href="#conteudo">Sobre a loja</a>
+      <a href="#contato">Contato</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <p>📞 (32) 98856-8756</p>
+      <p>✉️ contato@passoleve.com.br</p>
+      <p>📍 Brasil</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 Passo Leve Calçados.
+  </div>
+</footer>
+
+<button class="debug-fab" id="debugFab">📊</button>
+
+<div class="debug-panel" id="debugPanel">
+
+  <h3>📊 Analytics local</h3>
+
+  <div class="stat">
+    <span>Eventos registrados</span>
+    <strong id="statEventos">0</strong>
+  </div>
+
+  <div class="stat">
+    <span>Tempo na página</span>
+    <strong id="statTempo">0s</strong>
+  </div>
+
+  <div class="stat">
+    <span>Scroll máximo</span>
+    <strong id="statScroll">0%</strong>
+  </div>
+
+  <div class="debug-actions">
+    <button id="btnVerJSON">Ver JSON</button>
+    <button id="btnExportar">Exportar</button>
+    <button id="btnLimpar">Limpar dados</button>
+  </div>
+
+  <textarea id="jsonPreview" readonly></textarea>
+
+</div>
+
+<script>
+// MENU RESPONSIVO
+
+const menuToggle = document.getElementById('menuToggle');
+const navPrincipal = document.getElementById('navPrincipal');
+
+menuToggle.addEventListener('click', function() {
+  navPrincipal.classList.toggle('aberto');
+
+  const aberto = navPrincipal.classList.contains('aberto');
+
+  menuToggle.textContent = aberto ? '✕' : '☰';
+  menuToggle.setAttribute('aria-expanded', aberto);
+});
+
+document.querySelectorAll('.nav-principal a').forEach(link => {
+  link.addEventListener('click', function() {
+    navPrincipal.classList.remove('aberto');
+    menuToggle.textContent = '☰';
+    menuToggle.setAttribute('aria-expanded', 'false');
+  });
+});
+
+// FORMULÁRIO
+
+const form = document.getElementById('formOrcamento');
+const formSucesso = document.getElementById('formSucesso');
+
+function validarEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function validarTelefone(telefone) {
+  const numeros = telefone.replace(/\D/g, '');
+  return numeros.length >= 10 && numeros.length <= 11;
+}
+
+form.addEventListener('submit', function(event) {
+  event.preventDefault();
+
+  const nome = document.getElementById('nome').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const telefone = document.getElementById('telefone').value.trim();
+
+  let valido = true;
+
+  document.querySelectorAll('.campo').forEach(campo => {
+    campo.classList.remove('invalido');
+  });
+
+  if(nome.length < 2) {
+    document.getElementById('campoNome').classList.add('invalido');
+    valido = false;
+  }
+
+  if(!validarEmail(email)) {
+    document.getElementById('campoEmail').classList.add('invalido');
+    valido = false;
+  }
+
+  if(!validarTelefone(telefone)) {
+    document.getElementById('campoTelefone').classList.add('invalido');
+    valido = false;
+  }
+
+  if(valido) {
+    registrarEvento('formulario_enviado', {
+      produto: document.getElementById('produto').value
+    });
+
+    formSucesso.classList.add('show');
+    form.reset();
+
+    setTimeout(() => {
+      formSucesso.classList.remove('show');
+    }, 5000);
+
+  } else {
+    const primeiroErro = document.querySelector('.campo.invalido input');
+
+    if(primeiroErro) {
+      primeiroErro.focus();
+    }
+  }
+});
+
+document.querySelectorAll('.campo input').forEach(input => {
+  input.addEventListener('input', function() {
+    input.closest('.campo').classList.remove('invalido');
+  });
+});
+
+// ANALYTICS
+
+const CHAVE = 'passoleve_analytics';
+const inicio = Date.now();
+let scrollMaximo = 0;
+
+function lerEventos() {
+  try {
+    return JSON.parse(localStorage.getItem(CHAVE) || '[]');
+  } catch {
+    return [];
+  }
+}
+
+function registrarEvento(tipo, dados = {}) {
+  const eventos = lerEventos();
+
+  eventos.push({
+    tipo: tipo,
+    data: new Date().toISOString(),
+    dados: dados
+  });
+
+  localStorage.setItem(CHAVE, JSON.stringify(eventos));
+
+  atualizarPainel();
+}
+
+registrarEvento('pagina_acessada', {
+  pagina: document.title
+});
+
+window.addEventListener('scroll', function() {
+  const altura = document.documentElement.scrollHeight - window.innerHeight;
+
+  const porcentagem = altura > 0
+    ? Math.round((window.scrollY / altura) * 100)
+    : 0;
+
+  if(porcentagem > scrollMaximo) {
+    scrollMaximo = porcentagem;
+  }
+});
+
+document.addEventListener('click', function(event) {
+  if(event.target.closest('[data-track]')) {
+    registrarEvento('clique', {
+      elemento: event.target.textContent.trim()
+    });
+  }
+});
+
+// PAINEL
+
+const debugFab = document.getElementById('debugFab');
+const debugPanel = document.getElementById('debugPanel');
+
+debugFab.addEventListener('click', function() {
+  debugPanel.classList.toggle('show');
+  atualizarPainel();
+});
+
+function atualizarPainel() {
+  const eventos = lerEventos();
+
+  document.getElementById('statEventos').textContent = eventos.length;
+
+  const tempo = Math.round((Date.now() - inicio) / 1000);
+
+  document.getElementById('statTempo').textContent = tempo + 's';
+
+  document.getElementById('statScroll').textContent =
+    scrollMaximo + '%';
+}
+
+document.getElementById('btnVerJSON').addEventListener('click', function() {
+  document.getElementById('jsonPreview').value =
+    JSON.stringify(lerEventos(), null, 2);
+});
+
+document.getElementById('btnExportar').addEventListener('click', function() {
+  const dados = JSON.stringify(lerEventos(), null, 2);
+
+  const arquivo = new Blob([dados], {
+    type: 'application/json'
+  });
+
+  const url = URL.createObjectURL(arquivo);
+
+  const link = document.createElement('a');
+
+  link.href = url;
+  link.download = 'passoleve-analytics.json';
+
+  link.click();
+
+  URL.revokeObjectURL(url);
+});
+
+document.getElementById('btnLimpar').addEventListener('click', function() {
+  if(confirm('Deseja apagar os dados registrados?')) {
+    localStorage.removeItem(CHAVE);
+
+    document.getElementById('jsonPreview').value = '';
+
+    atualizarPainel();
+  }
+});
+
+setInterval(atualizarPainel, 1000);
+
+</script>
+
+</body>
+</html>
