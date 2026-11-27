@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classifique o stakeholder — app de delivery do bairro</title>
+  <style>
+    *{box-sizing:border-box;}
+    body{font-family:Segoe UI,sans-serif;padding:16px;background:#f8fafc;color:#0f172a;max-width:900px;margin:0 auto;}
+    h2{font-size:1.15rem;color:#0284c7;margin-bottom:6px;}
+    .instrucoes{font-size:.84rem;color:#475569;margin-bottom:14px;}
+    .legenda{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;font-size:.72rem;}
+    .legenda span{padding:3px 10px;border-radius:20px;font-weight:700;color:#fff;}
+    .primaria{background:#0284c7;} .secundaria{background:#7c3aed;} .interna{background:#10b981;} .externa{background:#ea580c;}
+    .lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;}
+    .item{background:#fff;border:2px solid #cbd5e1;border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:10px;}
+    .item .icon{font-size:1.5rem;flex-shrink:0;}
+    .item .nome{flex:1;font-size:.86rem;font-weight:700;}
+    .item select{padding:6px 8px;border:2px solid #cbd5e1;border-radius:6px;font-family:inherit;font-size:.8rem;background:#f8fafc;}
+    .item.checked.correct{border-color:#10b981;background:#f0fdf4;}
+    .item.checked.correct select{border-color:#10b981;}
+    .item.checked.wrong{border-color:#dc2626;background:#fef2f2;}
+    .item.checked.wrong select{border-color:#dc2626;}
+    .acoes{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;}
+    .btn{padding:10px 20px;border:none;border-radius:8px;font-weight:800;font-size:.86rem;cursor:pointer;font-family:inherit;}
+    .btn-verificar{background:#0284c7;color:#fff;}
+    .btn-verificar:hover{background:#0369a1;}
+    .btn-reset{background:#e2e8f0;color:#475569;}
+    .info{background:#e0f2fe;border-left:4px solid #0284c7;padding:12px 16px;border-radius:6px;font-size:.84rem;color:#0c4a6e;line-height:1.6;margin-top:14px;min-height:50px;}
+    .info.ok{background:#f0fdf4;border-left-color:#10b981;color:#166534;}
+    .info.no{background:#fef2f2;border-left-color:#dc2626;color:#991b1b;}
+  </style>
+</head>
+<body>
+  <h2>👥 Classifique cada stakeholder — Delivery do Bairro</h2>
+  <p class="instrucoes">Escolha a categoria correta em cada card e clique em Verificar. Primário = impacto direto; Secundário = impacto indireto; Interno = dentro da organização; Externo = fora da organização.</p>
+  <div class="legenda">
+    <span class="primaria">Primário</span>
+    <span class="secundaria">Secundário</span>
+    <span class="interna">Interno</span>
+    <span class="externa">Externo</span>
+  </div>
+  <div class="lista" id="lista"></div>
+  <div class="acoes">
+    <button class="btn btn-verificar" onclick="verificar()">✅ Verificar respostas</button>
+    <button class="btn btn-reset" onclick="resetar()">🔄 Reiniciar</button>
+  </div>
+  <div class="info" id="info">Selecione uma categoria em cada card e clique em Verificar.</div>
+  <script>
+    var itens = [
+      { icon:"🙋", nome:"Cliente final", resp:"primaria", expl:"Primário: usa o app, monta pedido e é atendido. Sucesso do app é medido por ele." },
+      { icon:"🍔", nome:"Dono do restaurante", resp:"primaria", expl:"Primário: prepara a comida e decide se permanece na plataforma. Diferente do gerente do restaurante (que só opera)." },
+      { icon:"🛵", nome:"Entregador", resp:"primaria", expl:"Primário: entrega o pedido. Sua rota e tempo impactam diretamente a experiência do cliente." },
+      { icon:"🏛️", nome:"Prefeitura", resp:"secundaria", expl:"Secundário: regula trânsito, alvarás, ISS. Não usa o app, mas pode bloquear sua operação." },
+      { icon:"⚖️", nome:"Procon", resp:"secundaria", expl:"Secundário: regula as relações de consumo. Costuma aparecer quando há reclamação de clientes — stakeholder esquecido clássico." },
+      { icon:"🏪", nome:"Concorrente", resp:"secundaria", expl:"Secundário: é afetado pela sua operação e reage. Pode inclusive denunciar irregularidades." },
+      { icon:"💻", nome:"Time de dev", resp:"interna", expl:"Interno: constrói o app. A qualidade técnica depende dele." },
+      { icon:"📞", nome:"Suporte / Financeiro", resp:"interna", expl:"Interno: atende reclamações, processa pagamentos e reembolsos." },
+      { icon:"💳", nome:"Meio de Pagamento", resp:"externa", expl:"Externo: processa Pix e cartão. Sem ele, o app não finaliza compras." },
+      { icon:"🗺️", nome:"Provedor de Mapas", resp:"externa", expl:"Externo: fornece geolocalização. Calcula rotas e taxas de entrega." }
+    ];
+    var nomeCat = { primaria:"Primário", secundaria:"Secundário", interna:"Interno", externa:"Externo" };
+    var container = document.getElementById("lista");
+    itens.forEach(function(it, i){
+      var div = document.createElement("div");
+      div.className = "item";
+      div.id = "item-" + i;
+      div.innerHTML = '<span class="icon">' + it.icon + '</span>' +
+        '<span class="nome">' + it.nome + '</span>' +
+        '<select id="sel-' + i + '">' +
+          '<option value="">--</option>' +
+          '<option value="primaria">Primário</option>' +
+          '<option value="secundaria">Secundário</option>' +
+          '<option value="interna">Interno</option>' +
+          '<option value="externa">Externo</option>' +
+        '</select>';
+      container.appendChild(div);
+    });
+    function verificar(){
+      var acertos = 0, total = itens.length, naoRespondidos = 0;
+      itens.forEach(function(it, i){
+        var div = document.getElementById("item-" + i);
+        var sel = document.getElementById("sel-" + i);
+        div.className = "item checked";
+        if(!sel.value){ naoRespondidos++; div.classList.add("wrong"); return; }
+        if(sel.value === it.resp){ acertos++; div.classList.add("correct"); }
+        else div.classList.add("wrong");
+      });
+      var info = document.getElementById("info");
+      if(acertos === total){
+        info.className = "info ok";
+        info.innerHTML = "<strong>🏆 Perfeito!</strong> Você classificou todos os " + total + " corretamente. A classificação guia a comunicação: primários exigem escuta ativa, secundários monitoramento, externeos contratos claros. Note que Procon e concorrente são frequentemente esquecidos — e são justamente os que aparecem no final.";
+      } else {
+        info.className = "info no";
+        info.innerHTML = "<strong>Você acertou " + acertos + " de " + total + ".</strong> " + (naoRespondidos > 0 ? naoRespondidos + " sem resposta. " : "") + "Reveja cada card em vermelho: leia a explicação no tooltip (title) do card. Dica: se é afetado mas não usa direto, é secundário.";
+      }
+    }
+    function resetar(){
+      itens.forEach(function(it, i){
+        document.getElementById("item-" + i).className = "item";
+        document.getElementById("sel-" + i).value = "";
+      });
+      var info = document.getElementById("info");
+      info.className = "info";
+      info.textContent = "Selecione uma categoria em cada card e clique em Verificar.";
+    }
+  </script>
+</body>
+</html>

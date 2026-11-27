@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checklist de Verificação — os 7 pilares</title>
+  <style>
+body{font-family:Segoe UI,sans-serif;padding:20px;background:#f8fafc;color:#0f172a;max-width:800px;margin:0 auto}h2{font-size:1.15rem;color:#0284c7;margin-bottom:14px}.req{background:#fff;border:2px solid #cbd5e1;border-left:5px solid #7c3aed;border-radius:10px;padding:16px;margin-bottom:14px;font-size:.9rem;color:#334155;line-height:1.6}.req strong{color:#0f172a;display:block;margin-bottom:4px}.pilares{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}.pilar{background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:10px 14px;display:flex;align-items:center;gap:12px;font-size:.88rem;cursor:pointer;transition:.2s}.pilar:hover{border-color:#0284c7}.pilar input{width:20px;height:20px;cursor:pointer;flex-shrink:0}.pilar .txt{flex:1}.pilar .txt strong{color:#0f172a}.pilar .txt small{display:block;color:#64748b;font-size:.74rem;margin-top:2px}button.verificar{background:#0284c7;color:#fff;border:none;padding:10px 20px;border-radius:8px;font-size:.9rem;font-weight:700;cursor:pointer;width:100%}.info{background:#e0f2fe;border-left:4px solid #0284c7;padding:12px 16px;border-radius:6px;font-size:.84rem;color:#0c4a6e;margin-top:12px;line-height:1.6}.info ul{padding-left:20px;margin-top:6px}.info li{margin-bottom:4px}
+  </style>
+</head>
+<body>
+<h2>✅ Verificação de Requisito — os 7 pilares</h2>
+<div class="req">
+  <strong>Requisito em análise:</strong> "O sistema deve ser bom e rápido."
+</div>
+<div class="pilares" id="pilares">
+  <label class="pilar"><input type="checkbox"><span class="txt"><strong>1. Correção</strong><small>Está claro e sem erro?</small></span></label>
+  <label class="pilar"><input type="checkbox"><span class="txt"><strong>2. Completude</strong><small>Tudo o que precisa está descrito?</small></span></label>
+  <label class="pilar"><input type="checkbox"><span class="txt"><strong>3. Consistência</strong><small>Não contradiz outro requisito?</small></span></label>
+  <label class="pilar"><input type="checkbox"><span class="txt"><strong>4. Não ambiguidade</strong><small>Só tem uma interpretação possível?</small></span></label>
+  <label class="pilar"><input type="checkbox"><span class="txt"><strong>5. Rastreabilidade</strong><small>Dá pra rastrear até quem pediu?</small></span></label>
+  <label class="pilar"><input type="checkbox"><span class="txt"><strong>6. Testabilidade</strong><small>Dá pra testar de forma passa/falha?</small></span></label>
+  <label class="pilar"><input type="checkbox"><span class="txt"><strong>7. Adequação</strong><small>Faz sentido para o sistema?</small></span></label>
+</div>
+<button class="verificar" onclick="analisar()">Ver análise técnica</button>
+<div class="info" id="info">👉 Selecione os pilares que o requisito parece atender (ou nenhum) e clique em analisar.</div>
+<script>
+function analisar(){
+  var marcados = document.querySelectorAll(".pilar input:checked").length;
+  var info = document.getElementById("info");
+  info.innerHTML = "<strong>Análise:</strong> o requisito 'ser bom e rápido' NÃO atende <u>nenhum</u> dos 7 pilares. Veja por quê:" +
+    "<ul>" +
+    "<li><strong>Correção:</strong> 'bom' e 'rápido' são subjetivos — não são medidas.</li>" +
+    "<li><strong>Completude:</strong> falta QUEM, QUANDO, COMO e SOB QUAIS CONDIÇÕES.</li>" +
+    "<li><strong>Consistência:</strong> impossível de avaliar sem detalhes.</li>" +
+    "<li><strong>Não ambiguidade:</strong> 'rápido' para quem? 1s? 5s? Cada pessoa interpreta diferente.</li>" +
+    "<li><strong>Rastreabilidade:</strong> não aponta qual stakeholder pediu nem a qual história pertence.</li>" +
+    "<li><strong>Testabilidade:</strong> não há como testar 'ser bom' nem 'ser rápido' de forma binária.</li>" +
+    "<li><strong>Adequação:</strong> 'bom' é genérico demais para qualquer sistema.</li>" +
+    "</ul>" +
+    "<small>Você marcou " + marcados + " pilar(es).</small>" +
+    "<hr style='margin:10px 0;border:none;border-top:1px solid #93c5fd;'>" +
+    "<strong>Versão verificável:</strong> 'O sistema deve responder em até 2 segundos para 95% das requisições, em conexão de 10 Mbps, medido via Google Lighthouse.'<br>" +
+    "<small>Agora sim: mensurável, testável, rastreável.</small>";
+}
+</script>
+</body>
+</html>

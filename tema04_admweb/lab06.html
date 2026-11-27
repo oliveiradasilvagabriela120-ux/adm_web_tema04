@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fluxo da análise de requisitos — as 5 etapas</title>
+  <style>
+body{font-family:Segoe UI,sans-serif;padding:20px;background:#f8fafc;color:#0f172a;max-width:800px;margin:0 auto}h2{font-size:1.15rem;color:#0284c7;margin-bottom:14px}.fluxo{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}.etapa{color:#fff;padding:14px 18px;border-radius:10px;font-weight:700;font-size:.95rem;cursor:pointer;display:flex;align-items:center;gap:12px;transition:.2s}.etapa:hover{transform:translateX(6px);box-shadow:0 6px 20px rgba(2,132,199,.3)}.etapa.p1{background:linear-gradient(135deg,#0284c7,#0ea5e9)}.etapa.p2{background:linear-gradient(135deg,#0ea5e9,#7c3aed)}.etapa.p3{background:linear-gradient(135deg,#7c3aed,#a855f7)}.etapa.p4{background:linear-gradient(135deg,#a855f7,#ec4899)}.etapa.p5{background:linear-gradient(135deg,#ec4899,#f43f5e)}.etapa .num{background:rgba(255,255,255,.3);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0}.info{background:#e0f2fe;border-left:4px solid #0284c7;padding:14px 18px;border-radius:6px;font-size:.86rem;color:#0c4a6e;line-height:1.7;min-height:80px}
+  </style>
+</head>
+<body>
+<h2>🔄 Fluxo da Análise de Requisitos — 5 etapas</h2>
+<div class="fluxo">
+  <div class="etapa p1" data-info="1. IDENTIFICAR STAKEHOLDERS: mapeie quem é impactado ou influencia o projeto. Divida em primários/secundários/internos/externos. Erro aqui gera retrabalho depois."><span class="num">1</span>👥 Identificar Stakeholders</div>
+  <div class="etapa p2" data-info="2. COLETAR NECESSIDADES: entrevistas, workshops, questionários, observação. Registre O QUE cada stakeholder precisa, não apenas o que ele 'acha que precisa'."><span class="num">2</span>📋 Coletar Necessidades</div>
+  <div class="etapa p3" data-info="3. ANALISAR E PRIORIZAR: MoSCoW, matriz de prioridade ou custo-benefício. Identifique conflitos entre requisitos e negocie com stakeholders. Nem tudo cabe no MVP."><span class="num">3</span>🎯 Analisar e Priorizar</div>
+  <div class="etapa p4" data-info="4. DOCUMENTAR: escreva de forma clara, categorizada, rastreável e versionada. Um documento vivo, não engavetado. Use protótipos quando o texto não alcançar."><span class="num">4</span>📝 Documentar Requisitos</div>
+  <div class="etapa p5" data-info="5. VALIDAR E VERIFICAR: verificação técnica (documento está bom?) + validação com o usuário (reflete o que ele realmente quer?). Use testes de aceitação e protótipos. Este é o passo mais esquecido."><span class="num">5</span>✅ Validar e Verificar</div>
+</div>
+<div class="info" id="info">👉 Clique em cada etapa para ver o que acontece ali. Pergunta: qual é a mais fácil de esquecer?</div>
+<script>
+document.querySelectorAll(".etapa").forEach(function(e){e.addEventListener("click",function(){document.getElementById("info").innerHTML=e.dataset.info;});});
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glossário interativo — Tema 04</title>
+  <style>
+body{font-family:Segoe UI,sans-serif;padding:20px;background:#f8fafc;color:#0f172a;max-width:900px;margin:0 auto}h2{font-size:1.15rem;color:#0284c7;margin-bottom:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}.card{background:#fff;border:2px solid #cbd5e1;border-top:4px solid #0284c7;border-radius:10px;padding:14px;cursor:pointer;transition:.2s}.card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(2,132,199,.15)}.card h4{font-size:.85rem;color:#0369a1;margin-bottom:4px}.card small{font-size:.74rem;color:#64748b;display:block;line-height:1.4}.card:nth-child(2n){border-top-color:#7c3aed}.card:nth-child(2n) h4{color:#7c3aed}.card:nth-child(3n){border-top-color:#10b981}.card:nth-child(3n) h4{color:#15803d}.card:nth-child(4n){border-top-color:#ea580c}.card:nth-child(4n) h4{color:#c2410c}.info{background:#e0f2fe;border-left:4px solid #0284c7;padding:14px 18px;border-radius:6px;font-size:.86rem;color:#0c4a6e;line-height:1.7;min-height:80px}
+  </style>
+</head>
+<body>
+<h2>📖 Glossário — Tema 04 (Análise de Requisitos)</h2>
+<div class="grid">
+  <div class="card" data-info="Requisito é uma condição ou capacidade que o sistema deve ter para resolver o problema do usuário. Pode ser funcional (o que faz) ou não funcional (como faz)."><h4>Requisito</h4><small>Base de tudo</small></div>
+  <div class="card" data-info="Stakeholder é qualquer pessoa, grupo ou organização que influencia ou é afetado pelo projeto. Categorias: primário, secundário, interno, externo."><h4>Stakeholder</h4><small>Quem se importa</small></div>
+  <div class="card" data-info="Descreve O QUE o sistema faz: telas, ações, fluxos. Ex.: 'cadastrar usuário', 'emitir relatório'. Sem ele, o sistema não tem função."><h4>Funcional</h4><small>O QUE faz</small></div>
+  <div class="card" data-info="Descreve COMO o sistema faz: performance, segurança, usabilidade, portabilidade. Ex.: 'responder em até 2s'. Sem ele, o sistema tem função mas é ruim."><h4>Não Funcional</h4><small>COMO faz</small></div>
+  <div class="card" data-info="Decidir a ordem de implementação. Método mais comum: MoSCoW (Must, Should, Could, Won't). A priorização é dinâmica — muda a cada sprint."><h4>Priorização</h4><small>O que vem primeiro</small></div>
+  <div class="card" data-info="Checar tecnicamente se o requisito está bem escrito: claro, completo, consistente, sem ambiguidade, rastreável, testável, adequado. (7 pilares)"><h4>Verificação</h4><small>Documento bom?</small></div>
+  <div class="card" data-info="Confirmar com o usuário/negócio que o requisito reflete a real necessidade. Pode usar protótipos e testes de aceitação."><h4>Validação</h4><small>Produto certo?</small></div>
+  <div class="card" data-info="Lista priorizada de requisitos/histórias num projeto ágil. Dinâmico: pode ser repriorizado a cada sprint."><h4>Backlog</h4><small>Lista viva</small></div>
+  <div class="card" data-info="Iteração curta do ágil (1 a 4 semanas), ao final da qual uma parte pronta do software é entregue."><h4>Sprint</h4><small>Ciclo curto</small></div>
+  <div class="card" data-info="Descrição curta no formato 'Como [papel], quero [ação], para [benefício]'. Substitui o requisito formal no ágil, mas NÃO elimina documentação complementar."><h4>História</h4><small>Formato ágil</small></div>
+  <div class="card" data-info="Rascunho visual de tela, sem cores ou imagens reais. Serve para conversar sobre fluxo antes de codar."><h4>Wireframe</h4><small>Antes do código</small></div>
+  <div class="card" data-info="Capacidade de, a partir de um requisito, chegar até o stakeholder que pediu, o teste que cobre e onde aparece no código."><h4>Rastreabilidade</h4><small>Do pedido ao teste</small></div>
+  <div class="card" data-info="Técnica que combina critérios (ex.: impacto × esforço) para decidir ordem de implementação."><h4>Matriz</h4><small>Impacto × esforço</small></div>
+  <div class="card" data-info="Versão visual (baixa ou alta fidelidade) do sistema. Usado para validar antes de codar — evita retrabalho."><h4>Protótipo</h4><small>Visual antes de construir</small></div>
+  <div class="card" data-info="Diagrama de Fluxo de Dados: mostra como dados entram, circulam e saem do sistema, identificando processos, entidades externas e fluxos."><h4>DFD</h4><small>Dados circulando</small></div>
+  <div class="card" data-info="Diagrama de Estados: mostra os estados do objeto e as transições entre eles. Ideal para pedidos: novo → pago → enviado → entregue."><h4>Estados</h4><small>Transições</small></div>
+</div>
+<div class="info" id="info">👉 Clique em qualquer termo para ver a definição completa.</div>
+<script>
+document.querySelectorAll(".card").forEach(function(c){c.addEventListener("click",function(){document.getElementById("info").innerHTML=c.dataset.info;});});
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerador de histórias de usuário</title>
+  <style>
+body{font-family:Segoe UI,sans-serif;padding:20px;background:#f8fafc;color:#0f172a;max-width:800px;margin:0 auto}h2{font-size:1.15rem;color:#0284c7;margin-bottom:14px}.form{background:#fff;padding:16px 18px;border:1px solid #cbd5e1;border-radius:10px;margin-bottom:14px}.form label{display:block;font-size:.8rem;font-weight:700;margin-top:10px;margin-bottom:4px}.form label:first-child{margin-top:0}.form select{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:6px;font-family:inherit;font-size:.85rem;cursor:pointer}.resultado{background:#eff6ff;border-left:5px solid #0284c7;border-radius:10px;padding:18px 20px;margin-top:14px;font-size:1rem;line-height:1.7}.resultado strong{color:#0369a1}.criterios{background:#f0fdf4;border-left:5px solid #16a34a;border-radius:10px;padding:14px 16px;margin-top:10px;font-size:.85rem;color:#166534;line-height:1.6}.criterios code{background:#dcfce7;color:#166534;padding:2px 6px;border-radius:4px;font-family:monospace;font-weight:bold}
+  </style>
+</head>
+<body>
+<h2>📝 Gerador de História de Usuário</h2>
+<div class="form">
+  <label>Papel (quem é o usuário):</label>
+  <select id="inPapel">
+    <option>um cliente do app</option>
+    <option>um entregador</option>
+    <option>um gerente de restaurante</option>
+    <option>um administrador do sistema</option>
+  </select>
+  <label>Ação (o que ele quer):</label>
+  <select id="inAcao">
+    <option>salvar meu endereço favorito</option>
+    <option>acompanhar o status do pedido em tempo real</option>
+    <option>receber notificação quando o pedido estiver pronto</option>
+    <option>visualizar o relatório mensal de vendas</option>
+  </select>
+  <label>Benefício (por que quer):</label>
+  <select id="inBen">
+    <option>fazer o próximo pedido em poucos toques</option>
+    <option>saber se devo sair para entregar</option>
+    <option>planejar minha rota de entregas</option>
+    <option>tomar decisões baseadas em dados</option>
+  </select>
+</div>
+<div class="resultado" id="result"></div>
+<div class="criterios">
+  <strong>💡 Sempre inclua critério de aceite:</strong> a história só é "pronta" quando o benefício puder ser comprovado em teste. Ex: usar <code>DADO endereço salvo, QUANDO o checkout abrir, ENTÃO ele aparece em 1º</code>. Formato "Dado/Quando/Então" é o mais usado.
+</div>
+<script>
+function gerar(){
+  var p = document.getElementById("inPapel").value;
+  var a = document.getElementById("inAcao").value;
+  var b = document.getElementById("inBen").value;
+  document.getElementById("result").innerHTML = "<strong>Como</strong> " + p + ", <strong>eu quero</strong> " + a + ", <strong>para</strong> " + b + ".";
+}
+["inPapel","inAcao","inBen"].forEach(function(id){ document.getElementById(id).addEventListener("change",gerar); });
+gerar();
+</script>
+</body>
+</html>

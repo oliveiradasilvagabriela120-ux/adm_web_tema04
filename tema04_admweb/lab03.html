@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matriz MoSCoW — priorize o backlog</title>
+  <style>
+body{font-family:Segoe UI,sans-serif;padding:20px;background:#f8fafc;color:#0f172a;max-width:800px;margin:0 auto}h2{font-size:1.15rem;color:#0284c7;margin-bottom:14px}.lista{background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:14px;margin-bottom:14px;display:flex;flex-direction:column;gap:8px}.item{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:.88rem;gap:10px;flex-wrap:wrap}.item span{flex:1;min-width:180px}.item select{padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px;font-size:.8rem;font-family:inherit;cursor:pointer}button.verificar{background:#0284c7;color:#fff;border:none;padding:10px 20px;border-radius:8px;font-size:.9rem;font-weight:700;cursor:pointer;width:100%}.resultado{background:#f0fdf4;border-left:5px solid #16a34a;border-radius:10px;padding:14px 16px;margin-top:12px;font-size:.85rem;color:#166534;line-height:1.7;display:none}.resultado.show{display:block}.resultado ul{padding-left:20px;margin-top:8px}.resultado li{margin-bottom:6px}.aviso{background:#fef3c7;border-left:4px solid #f59e0b;border-radius:6px;padding:10px 14px;margin-bottom:10px;font-size:.82rem;color:#78350f}
+  </style>
+</head>
+<body>
+<h2>🎯 Matriz MoSCoW — Pizzaria Digital</h2>
+<div class="aviso"><strong>⚠️ Não há resposta única.</strong> A classificação depende do contexto: prazo, orçamento, público-alvo. Compare a sua com a sugestão e discuta as diferenças.</div>
+<div class="lista" id="lista">
+  <div class="item"><span>Criar pedido e escolher sabor</span><select><option value="">--</option><option>M — Must</option><option>S — Should</option><option>C — Could</option><option>W — Won't</option></select></div>
+  <div class="item"><span>Salvar endereço para próximos pedidos</span><select><option value="">--</option><option>M — Must</option><option>S — Should</option><option>C — Could</option><option>W — Won't</option></select></div>
+  <div class="item"><span>Som ao adicionar item no carrinho</span><select><option value="">--</option><option>M — Must</option><option>S — Should</option><option>C — Could</option><option>W — Won't</option></select></div>
+  <div class="item"><span>Tema escuro da interface</span><select><option value="">--</option><option>M — Must</option><option>S — Should</option><option>C — Could</option><option>W — Won't</option></select></div>
+  <div class="item"><span>Pagamento por Pix e cartão</span><select><option value="">--</option><option>M — Must</option><option>S — Should</option><option>C — Could</option><option>W — Won't</option></select></div>
+  <div class="item"><span>Compartilhar pedido em rede social</span><select><option value="">--</option><option>M — Must</option><option>S — Should</option><option>C — Could</option><option>W — Won't</option></select></div>
+</div>
+<button class="verificar" onclick="verificar()">Ver sugestão e comparar</button>
+<div class="resultado" id="result"></div>
+<script>
+var sugestao = [
+  { item:"Criar pedido e escolher sabor", cat:"M", just:"Sem isso não existe e-commerce." },
+  { item:"Salvar endereço para próximos pedidos", cat:"S", just:"Aumenta recorrência, mas o app funciona sem — pode entrar na v2." },
+  { item:"Som ao adicionar item no carrinho", cat:"C", just:"Nice to have. Pode ser adicionado quando houver tempo." },
+  { item:"Tema escuro da interface", cat:"W", just:"Cosmético. Fica para próxima versão." },
+  { item:"Pagamento por Pix e cartão", cat:"M", just:"Sem pagamento não há venda." },
+  { item:"Compartilhar pedido em rede social", cat:"C", just:"Viralização é desejável, mas não bloqueia o MVP." }
+];
+function verificar(){
+  var sels = document.querySelectorAll(".item select");
+  var html = "<strong>📊 Sugestão de classificação:</strong><ul>";
+  sels.forEach(function(sel, i){
+    var s = sugestao[i];
+    var escolha = sel.value || "(não escolhida)";
+    sel.style.borderColor = "#cbd5e1";
+    html += "<li><strong>" + s.item + "</strong>: sugerimos <strong>" + s.cat + "</strong>. Você escolheu: <em>" + escolha + "</em>.<br><small>" + s.just + "</small></li>";
+  });
+  html += "</ul><small>Se você classificou diferente, está tudo bem — desde que justifique com contexto (prazo, orçamento, público). MoSCoW não é ciência exata, é alinhamento de time.</small>";
+  var r = document.getElementById("result");
+  r.className = "resultado show";
+  r.innerHTML = html;
+}
+</script>
+</body>
+</html>
